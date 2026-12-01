@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#070a14">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="description" content="Echo Frontier — sci-fi tower defense: build a maze and hold the beacon core. Free, plays offline, saves your battle. 17 languages.">
+  <meta name="apple-mobile-web-app-title" content="Echo Frontier">
+  <title>Echo Frontier</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <style>
+    html, body { margin: 0; height: 100%; background: #000; overflow: hidden; overscroll-behavior: none; }
+    body { display: flex; align-items: center; justify-content: center; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+    canvas#game { display: block; touch-action: none; outline: none; -webkit-tap-highlight-color: transparent; }
+    #rotate { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; text-align: center; padding: 24px;
+      background: #070a14; color: #7fe7ff; font: 600 20px/1.4 "Roboto Condensed", "Arial Narrow", sans-serif; }
+    #rotate.show { display: flex; }
+    #loading { position: fixed; color: #6f7f99; font: 16px sans-serif; }
+  </style>
+</head>
+<body>
+  <div id="loading">Loading…</div>
+  <script>
+    // До загрузки игры: язык страницы, направление и подпись загрузки — как выберет игра
+    // (сохранённый выбор, иначе navigator.languages; порядок LANGS = порядок core Lang, правила — Lang.detect).
+    (function () {
+      var LANGS = ["en","ru","es","fr","de","nl","it","pt-BR","pl","tr","uk","ar","hi","id","ja","ko","zh-Hans"];
+      var LOADING = {"en":"Loading…","ru":"Загрузка…","es":"Cargando…","fr":"Chargement…","de":"Wird geladen…","nl":"Laden…",
+        "it":"Caricamento…","pt-BR":"Carregando…","pl":"Ładowanie…","tr":"Yükleniyor…","uk":"Завантаження…","ar":"جارٍ التحميل…",
+        "hi":"लोड हो रहा है…","id":"Memuat…","ja":"読み込み中…","ko":"불러오는 중…","zh-Hans":"加载中…"};
+      var lang = null;
+      try { var i = parseInt(localStorage.getItem("echo_frontier.lang") || "0", 10); if (i > 0) lang = LANGS[i - 1]; } catch (e) {}
+      var prefs = navigator.languages || [navigator.language || "en"];
+      for (var k = 0; !lang && k < prefs.length; k++) {
+        var t = String(prefs[k]).replace("_", "-"), p = t.split("-")[0].toLowerCase();
+        if (p === "pt") lang = "pt-BR"; else if (p === "zh") lang = "zh-Hans"; else if (p === "in") lang = "id";
+        else if (LANGS.indexOf(p) >= 0) lang = p;
+      }
+      lang = lang || "en";
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+      document.getElementById("loading").textContent = LOADING[lang];
+    })();
+  </script>
+  <canvas id="game" tabindex="0"></canvas>
+  <div id="rotate"></div>
+  <script src="echo-frontier.js"></script>
+  <script>
+    // Офлайн-режим (PWA). Service worker работает только по https и на localhost.
+    if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+      window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function (e) { console.warn("sw", e); }); });
+    }
+  </script>
+</body>
+</html>
