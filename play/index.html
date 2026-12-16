@@ -18,14 +18,28 @@
     html, body { margin: 0; height: 100%; background: #000; overflow: hidden; overscroll-behavior: none; }
     body { display: flex; align-items: center; justify-content: center; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
     canvas#game { display: block; touch-action: none; outline: none; -webkit-tap-highlight-color: transparent; }
-    #rotate { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; text-align: center; padding: 24px;
-      background: #070a14; color: #7fe7ff; font: 600 20px/1.4 "Roboto Condensed", "Arial Narrow", sans-serif; }
-    #rotate.show { display: flex; }
+    /* Вертикальный экран: подсказка повернуть. Текст #rotate и класс show ставит игра (телефон с тачем); узкое окно без тача — по ширине. */
+    #turn { position: fixed; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 24px; text-align: center; padding: 24px;
+      background: radial-gradient(ellipse at 50% 35%, #13243c 0%, #070a14 70%); color: #7fe7ff; font: 600 22px/1.4 "Roboto Condensed", "Arial Narrow", sans-serif; }
+    #turn:has(#rotate.show) { display: flex; }
+    @media (orientation: portrait) and (max-width: 700px) { #turn { display: flex; } }
+    #turn svg { width: 112px; height: 112px; }
+    #turn .phone { transform-origin: 56px 56px; animation: turn 2.6s ease-in-out infinite; }
+    @keyframes turn { 0%, 25% { transform: rotate(0); } 60%, 100% { transform: rotate(90deg); } }
+    @media (prefers-reduced-motion: reduce) { #turn .phone { animation: none; transform: rotate(90deg); } }
+    #site { padding: 12px 24px; border: 2px solid #7fe7ff; border-radius: 10px; color: #7fe7ff; font-size: 18px; text-decoration: none; }
+    #site[hidden] { display: none; }
     #loading { position: fixed; color: #6f7f99; font: 16px sans-serif; }
   </style>
 </head>
 <body>
+  <canvas id="game" tabindex="0"></canvas>
   <div id="loading">Loading…</div>
+  <div id="turn">
+    <svg viewBox="0 0 112 112" fill="none" stroke="#7fe7ff" stroke-width="4" aria-hidden="true"><g class="phone"><rect x="36" y="18" width="40" height="76" rx="8"/><path d="M50 84h12" stroke="#ffc46b" stroke-linecap="round"/></g></svg>
+    <div id="rotate"></div>
+    <a id="site" href="../"></a>
+  </div>
   <script>
     // До загрузки игры: язык страницы, направление и подпись загрузки — как выберет игра
     // (сохранённый выбор, иначе navigator.languages; порядок LANGS = порядок core Lang, правила — Lang.detect).
@@ -34,8 +48,13 @@
       var LOADING = {"en":"Loading…","ru":"Загрузка…","es":"Cargando…","fr":"Chargement…","de":"Wird geladen…","nl":"Laden…",
         "it":"Caricamento…","pt-BR":"Carregando…","pl":"Ładowanie…","tr":"Yükleniyor…","uk":"Завантаження…","ar":"جارٍ التحميل…",
         "hi":"लोड हो रहा है…","id":"Memuat…","ja":"読み込み中…","ko":"불러오는 중…","zh-Hans":"加载中…"};
+      var SITE = {"en":"To the website","ru":"На сайт","es":"Ir al sitio web","fr":"Vers le site","de":"Zur Website","nl":"Naar de website",
+        "it":"Vai al sito","pt-BR":"Ir para o site","pl":"Na stronę","tr":"Siteye git","uk":"На сайт","ar":"إلى الموقع",
+        "hi":"वेबसाइट पर जाओ","id":"Ke situs web","ja":"サイトへ","ko":"사이트로","zh-Hans":"前往网站"};
       var lang = null;
-      try { var i = parseInt(localStorage.getItem("echo_frontier.lang") || "0", 10); if (i > 0) lang = LANGS[i - 1]; } catch (e) {}
+      var q = /[?&]lang=([A-Za-z-]+)/.exec(location.search); // как в Main.kt: ссылка на язык важнее сохранённого
+      if (q && LANGS.indexOf(q[1]) >= 0) lang = q[1];
+      try { var i = parseInt(localStorage.getItem("echo_frontier.lang") || "0", 10); if (!lang && i > 0) lang = LANGS[i - 1]; } catch (e) {}
       var prefs = navigator.languages || [navigator.language || "en"];
       for (var k = 0; !lang && k < prefs.length; k++) {
         var t = String(prefs[k]).replace("_", "-"), p = t.split("-")[0].toLowerCase();
@@ -46,10 +65,10 @@
       document.documentElement.lang = lang;
       document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
       document.getElementById("loading").textContent = LOADING[lang];
+      document.getElementById("site").textContent = SITE[lang];
+      document.getElementById("rotate").textContent = LOADING[lang]; // игра заменит на «Поверните устройство»
     })();
   </script>
-  <canvas id="game" tabindex="0"></canvas>
-  <div id="rotate"></div>
   <script src="echo-frontier.js"></script>
   <script>
     // Офлайн-режим (PWA). Service worker работает только по https и на localhost.
