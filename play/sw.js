@@ -38,7 +38,9 @@ self.addEventListener("activate", (event) => {
 
 /** Запрос в сеть; удачный ответ кладётся в кэш, запись ждётся через event.waitUntil. Без сети — undefined. */
 function update(event, cache, req, init) {
+  // один повтор: при пачке параллельных загрузок атласов сеть/сервер иногда рвёт отдельный запрос
   return fetch(req, init)
+    .catch(() => new Promise((ok) => setTimeout(ok, 300)).then(() => fetch(req, init)))
     .then((res) => {
       if (res.ok && res.type === "basic") event.waitUntil(cache.put(req, res.clone()).catch(() => {}));
       return res;

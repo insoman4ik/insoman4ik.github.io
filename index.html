@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#070a14">
   <title>Echo Frontier — sci-fi tower defense</title>
-  <meta name="description" content="Echo Frontier: build a maze of walls and towers and hold the beacon against the Swarm. 10 story chapters, procedural maps, 17 languages, plays offline.">
+  <meta name="description" content="Echo Frontier: build a maze, raise 12 kinds of towers, post infantry and drive a siege crawler to hold the beacon against the Swarm. 10 story chapters, 17 languages, plays offline.">
   <meta property="og:title" content="Echo Frontier — sci-fi tower defense">
   <meta property="og:description" content="Build the maze. Hold the beacon.">
   <meta property="og:type" content="website">
@@ -36,7 +36,7 @@
     h2 { color: #ffc46b; font-size: 1.2em; margin: 2em 0 .5em; }
     ul { padding-left: 1.2em; }
     a { color: #7fe7ff; }
-    .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin: 28px 0 0; }
+    .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 14px; margin: 28px 0 0; }
     .shots img { width: 100%; height: auto; border-radius: 10px; box-shadow: 0 0 0 1px #7fe7ff22; }
     footer { border-top: 1px solid #1d2a40; padding: 20px; color: #6f7f99; font-size: .9em; text-align: center; }
     [data-l] { display: none; } html[lang="ru"] [data-l="ru"], html:not([lang="ru"]) [data-l="en"] { display: revert; }
@@ -61,8 +61,8 @@
     <a class="btn" id="play" href="play/"><span data-l="en">▶ Play in browser</span><span data-l="ru">▶ Играть в браузере</span></a>
     <span class="btn off"><span data-l="en">Android &amp; iOS — coming soon</span><span data-l="ru">Android и iOS — скоро</span></span>
   </div>
-  <img class="banner" data-l="en" src="assets/en-4-battle.jpg" width="1920" height="1080" loading="lazy" alt="Battle: towers hold back the Swarm on its way to the beacon core">
-  <img class="banner" data-l="ru" src="assets/ru-4-battle.jpg" width="1920" height="1080" loading="lazy" alt="Бой: башни сдерживают Рой на пути к ядру маяка">
+  <img class="banner" data-l="en" src="assets/en-4-battle.jpg" width="1920" height="1080" loading="lazy" alt="Battle: two columns of the Swarm wind through a maze of walls under tower fire">
+  <img class="banner" data-l="ru" src="assets/ru-4-battle.jpg" width="1920" height="1080" loading="lazy" alt="Бой: две колонны Роя идут через лабиринт из стен под огнём башен">
 </div></header>
 <main><div class="wrap">
   <section data-l="en">
@@ -71,7 +71,9 @@
     <h2>Features</h2>
     <ul>
       <li>You build the path — it can never be fully sealed, so the shape of your maze is everything.</li>
-      <li>7 towers that unlock chapter by chapter, in-battle upgrades up to level V with branching specialisations, and a Research tree powered by stars.</li>
+      <li>12 buildings that unlock chapter by chapter: from the Needle and the Arc to linked Masts, the Dome and the long-range Falcon. Each upgrades in battle up to level V with two specialisations.</li>
+      <li>Units on the field: the Outpost sends infantry to hold the road, the Depot builds a Crawler you drive yourself — or lock down in siege mode for long-range fire.</li>
+      <li>A Research tree powered by stars, and the Drill — a sandbox map with every building, open after chapter 7.</li>
       <li>10-chapter story campaign with illustrated prologues; every sector has surprises — supply drops, armored mini-bosses, anomalies — and 11 enemy types with abilities: wall jumps, repair, tower jamming, splitting.</li>
       <li>Short sessions: daily contracts, medals, the endless Frontier mode with checkpoints, a daily challenge and random sorties.</li>
       <li>3 difficulty levels, 17 languages, plays offline, battles auto-save.</li>
@@ -91,7 +93,9 @@
     <h2>Особенности</h2>
     <ul>
       <li>Путь строит игрок — перекрыть его полностью нельзя, всё решает форма лабиринта.</li>
-      <li>7 башен открываются по главам; улучшения в бою до V уровня с развилками и дерево «Исследований» за звёзды.</li>
+      <li>12 построек открываются по главам: от Иглы и Дуги до связанных Мачт, Купола и дальнобойного «Сокола». Каждая улучшается в бою до V уровня, на выбор — две специализации.</li>
+      <li>Войска на поле: Застава выставляет пехоту, которая держит дорогу, Цех собирает броневик — им управляете вы: ведёте по дороге или ставите в осаду для дальнего огня.</li>
+      <li>Дерево «Исследований» за звёзды и «Учения» — после 7-й главы: карта, где доступны сразу все постройки.</li>
       <li>Сюжетная кампания из 10 глав с картинками-предысториями; в каждом секторе неожиданности — груз снабжения, бронированные мини-боссы, аномалии — и 11 врагов с умениями: прыжок через стену, ремонт, глушение башен, деление.</li>
       <li>Короткие сессии: контракты дня, медали, бесконечный «Рубеж» с контрольными точками, ежедневный вызов и случайные вылазки.</li>
       <li>3 уровня сложности, 17 языков, играется офлайн, бой сохраняется сам.</li>
@@ -106,11 +110,13 @@
     <p class="note">Ролики за бонусы — только по желанию. Местные цены могут отличаться.</p>
   </section>
   <div class="shots">
+    <img data-l="en" src="assets/en-5-siege.jpg" width="1920" height="1080" loading="lazy" alt="Crawler in siege mode, infantry on the road, Masts linked by current">
     <img data-l="en" src="assets/en-1-menu.jpg" width="1920" height="1080" loading="lazy" alt="Main menu">
-    <img data-l="en" src="assets/en-3-briefing.jpg" width="1920" height="1080" loading="lazy" alt="Chapter 5 briefing: story, map and stars">
+    <img data-l="en" src="assets/en-3-briefing.jpg" width="1920" height="1080" loading="lazy" alt="Chapter 9 briefing: story, map, stars and new buildings">
     <img data-l="en" src="assets/en-2-chapters.jpg" width="1920" height="1080" loading="lazy" alt="Campaign chapters">
+    <img data-l="ru" src="assets/ru-5-siege.jpg" width="1920" height="1080" loading="lazy" alt="Броневик в осаде, пехота на дороге, Мачты связаны током">
     <img data-l="ru" src="assets/ru-1-menu.jpg" width="1920" height="1080" loading="lazy" alt="Главное меню">
-    <img data-l="ru" src="assets/ru-3-briefing.jpg" width="1920" height="1080" loading="lazy" alt="Брифинг главы 5: сюжет, карта и звёзды">
+    <img data-l="ru" src="assets/ru-3-briefing.jpg" width="1920" height="1080" loading="lazy" alt="Брифинг главы 9: сюжет, карта, звёзды и новые постройки">
     <img data-l="ru" src="assets/ru-2-chapters.jpg" width="1920" height="1080" loading="lazy" alt="Главы кампании">
   </div>
 </div></main>
