@@ -4,7 +4,7 @@
 // Подстановки версии сборки нет, поэтому согласованность держится на «сначала сеть», а не на имени кэша.
 // Новый SW (смена CACHE) при установке заново скачивает весь набор в новый кэш (addAll — всё или ничего),
 // старый кэш удаляется только при активации — переключение атомарное.
-const CACHE = "echo-frontier-v4";
+const CACHE = "echo-frontier-v5";
 const CORE = [
   "./",
   "index.html",
@@ -19,13 +19,20 @@ const CORE = [
   "icons/favicon-32.png",
 ];
 
+async function precache() {
+  // Атласы могут загрузиться раньше активации SW, поэтому берём их список из сборки.
+  const manifest = await fetch("offline-art.txt", { cache: "reload" });
+  if (!manifest.ok) throw new Error("offline-art.txt: HTTP " + manifest.status);
+  const art = (await manifest.text()).split("\n").filter(Boolean)
+    .map((path) => path.split("/").map(encodeURIComponent).join("/"));
+  const cache = await caches.open(CACHE);
+  const requests = [...CORE, ...art].map((url) => new Request(url, { cache: "reload" }));
+  await cache.addAll(requests);
+  await self.skipWaiting();
+}
+
 self.addEventListener("install", (event) => {
-  // cache: "reload" — мимо HTTP-кэша браузера, иначе можно сложить старый JS рядом с новым HTML.
-  event.waitUntil(
-    caches.open(CACHE)
-      .then((c) => c.addAll(CORE.map((u) => new Request(u, { cache: "reload" }))))
-      .then(() => self.skipWaiting())
-  );
+  event.waitUntil(precache());
 });
 
 self.addEventListener("activate", (event) => {
