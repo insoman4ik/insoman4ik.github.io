@@ -1,7 +1,9 @@
 {
-  "state": "held",
+  "state": "released",
   "purpose": "Closed preview access requested by owner",
   "base": "6d2ff9b6855a9fa5a6bc75ed9508a005c7310e94",
   "owner": "codex",
-  "created_at": "2026-12-30T08:42:14.913Z"
+  "created_at": "2026-12-30T08:42:14.913Z",
+  "site_commit": "e3ccd3ac1181c4df31ade265935e261bf42d3d0e",
+  "released_at": "2026-12-30T08:47:08.704Z"
 }
