@@ -7,7 +7,8 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="description" content="Echo Frontier — sci-fi tower defense: build a maze and hold the beacon core. Free, plays offline, saves your battle. 17 languages.">
+  <meta name="description" content="Echo Frontier — closed game preview.">
+  <meta name="robots" content="noindex, nofollow">
   <meta name="apple-mobile-web-app-title" content="Echo Frontier">
   <title>Echo Frontier</title>
   <link rel="manifest" href="manifest.webmanifest">
@@ -30,9 +31,32 @@
     #site { padding: 12px 24px; border: 2px solid #7fe7ff; border-radius: 10px; color: #7fe7ff; font-size: 18px; text-decoration: none; }
     #site[hidden] { display: none; }
     #loading { position: fixed; color: #6f7f99; font: 16px sans-serif; }
+    body.locked #game, body.locked #loading, body.locked #turn { display: none; }
+    #access[hidden] { display: none; }
+    #access { width: min(360px, calc(100% - 48px)); color: #d7e3f4; font: 16px/1.5 system-ui, sans-serif; }
+    #access h1 { color: #7fe7ff; font-size: 28px; margin: 0 0 8px; }
+    #access p { color: #aab9ce; }
+    #access label { display: block; margin: 24px 0 8px; }
+    #access input, #access button { box-sizing: border-box; width: 100%; font: inherit; border-radius: 8px; padding: 12px; }
+    #access input { background: #101a29; border: 1px solid #66849c; color: #fff; }
+    #access button { margin-top: 12px; border: 0; background: #7fe7ff; color: #07111e; font-weight: 700; cursor: pointer; }
+    #access button:disabled { opacity: .6; cursor: wait; }
+    #access-status { min-height: 1.5em; }
+    #access a { color: #7fe7ff; }
   </style>
 </head>
-<body>
+<body class="locked">
+  <main id="access" aria-labelledby="access-title">
+    <h1 id="access-title">Echo Frontier</h1>
+    <p id="access-info">Closed preview / Закрытый тест</p>
+    <form id="access-form">
+      <label for="access-code" id="access-label">Access code / Код доступа</label>
+      <input id="access-code" name="code" type="password" inputmode="numeric" autocomplete="off" required>
+      <button id="access-submit" type="submit">Open game / Войти</button>
+      <p id="access-status" role="status" aria-live="polite"></p>
+    </form>
+    <a id="access-back" href="../">Website / На сайт</a>
+  </main>
   <canvas id="game" tabindex="0"></canvas>
   <div id="loading">Loading…</div>
   <div id="turn">
@@ -69,12 +93,6 @@
       document.getElementById("rotate").textContent = LOADING[lang]; // игра заменит на «Поверните устройство»
     })();
   </script>
-  <script src="echo-frontier.js"></script>
-  <script>
-    // Офлайн-режим (PWA). Service worker работает только по https и на localhost.
-    if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
-      window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function (e) { console.warn("sw", e); }); });
-    }
-  </script>
+  <script src="preview-access.js" defer></script>
 </body>
 </html>
